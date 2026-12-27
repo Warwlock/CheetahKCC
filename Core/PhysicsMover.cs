@@ -248,6 +248,7 @@ namespace KinematicCharacterController
             InitialSimulationRotation = TransientRotation;
 
             MoverController.UpdateMovement(out _internalTransientPosition, out _internalTransientRotation, deltaTime);
+            _internalTransientRotation = _internalTransientRotation.normalized;
 
             if (deltaTime > 0f)
             {
