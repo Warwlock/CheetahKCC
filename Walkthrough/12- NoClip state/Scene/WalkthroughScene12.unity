@@ -272,6 +272,7 @@ GameObject:
   m_Component:
   - component: {fileID: 828067166}
   - component: {fileID: 828067167}
+  - component: {fileID: 828067168}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -309,6 +310,43 @@ MonoBehaviour:
   OrbitCamera: {fileID: 363861577}
   CameraFollowPoint: {fileID: 1740277156}
   Character: {fileID: 1219715623}
+  moveActionReference: {fileID: -1680190386980627800, guid: ecee46967b820ca70b731b0921a7a7b8, type: 3}
+  lookActionReference: {fileID: -5630151704836100654, guid: ecee46967b820ca70b731b0921a7a7b8, type: 3}
+  scrollActionReference: {fileID: 6456099497763416437, guid: ecee46967b820ca70b731b0921a7a7b8, type: 3}
+  jumpActionReference: {fileID: -2099379676528639254, guid: ecee46967b820ca70b731b0921a7a7b8, type: 3}
+  crouchActionReference: {fileID: 7040659881675835329, guid: ecee46967b820ca70b731b0921a7a7b8, type: 3}
+  resetZoomActionReference: {fileID: 5855532193436420742, guid: ecee46967b820ca70b731b0921a7a7b8, type: 3}
+  noClipActionReference: {fileID: 1120369429361536294, guid: ecee46967b820ca70b731b0921a7a7b8, type: 3}
+--- !u!114 &828067168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 828067165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: ecee46967b820ca70b731b0921a7a7b8, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Player
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &847524824
 GameObject:
   m_ObjectHideFlags: 0

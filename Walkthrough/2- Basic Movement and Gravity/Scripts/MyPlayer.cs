@@ -4,6 +4,7 @@ using UnityEngine;
 using KinematicCharacterController;
 using KinematicCharacterController.Examples;
 using System.Linq;
+using UnityEngine.InputSystem;
 
 namespace KinematicCharacterController.Walkthrough.BasicMovement
 {
@@ -13,11 +14,11 @@ namespace KinematicCharacterController.Walkthrough.BasicMovement
         public Transform CameraFollowPoint;
         public MyCharacterController Character;
 
-        private const string MouseXInput = "Mouse X";
-        private const string MouseYInput = "Mouse Y";
-        private const string MouseScrollInput = "Mouse ScrollWheel";
-        private const string HorizontalInput = "Horizontal";
-        private const string VerticalInput = "Vertical";
+        [Header("Input Action References")]
+        [SerializeField] private InputActionReference moveActionReference;
+        [SerializeField] private InputActionReference lookActionReference;
+        [SerializeField] private InputActionReference scrollActionReference;
+        [SerializeField] private InputActionReference resetZoomActionReference;
 
         private void Start()
         {
@@ -33,11 +34,6 @@ namespace KinematicCharacterController.Walkthrough.BasicMovement
 
         private void Update()
         {
-            if (Input.GetMouseButtonDown(0))
-            {
-                Cursor.lockState = CursorLockMode.Locked;
-            }
-
             HandleCharacterInput();
         }
 
@@ -49,9 +45,8 @@ namespace KinematicCharacterController.Walkthrough.BasicMovement
         private void HandleCameraInput()
         {
             // Create the look input vector for the camera
-            float mouseLookAxisUp = Input.GetAxisRaw(MouseYInput);
-            float mouseLookAxisRight = Input.GetAxisRaw(MouseXInput);
-            Vector3 lookInputVector = new Vector3(mouseLookAxisRight, mouseLookAxisUp, 0f);
+            Vector2 mouseLook = lookActionReference.action.ReadValue<Vector2>();
+            Vector3 lookInputVector = new Vector3(mouseLook.x, mouseLook.y, 0f);
 
             // Prevent moving the camera while the cursor isn't locked
             if (Cursor.lockState != CursorLockMode.Locked)
@@ -60,7 +55,7 @@ namespace KinematicCharacterController.Walkthrough.BasicMovement
             }
 
             // Input for zooming the camera (disabled in WebGL because it can cause problems)
-            float scrollInput = -Input.GetAxis(MouseScrollInput);
+            float scrollInput = scrollActionReference.action.ReadValue<float>();
 #if UNITY_WEBGL
         scrollInput = 0f;
 #endif
@@ -69,7 +64,7 @@ namespace KinematicCharacterController.Walkthrough.BasicMovement
             OrbitCamera.UpdateWithInput(Time.deltaTime, scrollInput, lookInputVector);
 
             // Handle toggling zoom level
-            if (Input.GetMouseButtonDown(1))
+            if (resetZoomActionReference.action.WasPressedThisFrame())
             {
                 OrbitCamera.TargetDistance = (OrbitCamera.TargetDistance == 0f) ? OrbitCamera.DefaultDistance : 0f;
             }
@@ -80,8 +75,9 @@ namespace KinematicCharacterController.Walkthrough.BasicMovement
             PlayerCharacterInputs characterInputs = new PlayerCharacterInputs();
 
             // Build the CharacterInputs struct
-            characterInputs.MoveAxisForward = Input.GetAxisRaw(VerticalInput);
-            characterInputs.MoveAxisRight = Input.GetAxisRaw(HorizontalInput);
+            Vector2 moveVector = moveActionReference.action.ReadValue<Vector2>();
+            characterInputs.MoveAxisForward = moveVector.y;
+            characterInputs.MoveAxisRight = moveVector.x;
             characterInputs.CameraRotation = OrbitCamera.Transform.rotation;
 
             // Apply inputs to character
